@@ -3,13 +3,13 @@ from flask import Flask,render_template,url_for,request
 app=Flask(__name__)
 
 @app.route("/")
-def show():
+def home():
     print(__name__)
-    return render_template("index.html")
+    return render_template("index.html",language="html",backend="flask")
 
 @app.route("/about/<int:age>")
 def about(age):
-    return f"About page-{age}"
+    return render_template('about.html')
 
 @app.route("/contact")
 def contact():
@@ -18,4 +18,4 @@ def contact():
     return f"Contact Name: {name},Age: {age}"
 
 if __name__=="__main__":
-    app.run()
+    app.run(debug=True)

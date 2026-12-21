@@ -1,12 +1,11 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>My Flask App</title>
-</head>
-<body>
-    <h1>Welcome to Flask</h1>
+{%extends 'base.html'%}
+
+{% block content %}
+ <h1>Welcome to Flask</h1>
+   <h3>Frontend: {{language}}</h3> 
+   <h3>Backend: {{backend}}</h3>
+   <h3></h3>
     <p>This is an HTML page rendered using Flask.</p>
     <a href="{{url_for('about',age=21)}}">About us</a>
     <a href="{{url_for('contact',name='Arun', age=25)}}">Contact us</a>
-</body>
-</html>
+{%  endblock %}
