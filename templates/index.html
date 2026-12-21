@@ -6,6 +6,7 @@
 <body>
     <h1>Welcome to Flask</h1>
     <p>This is an HTML page rendered using Flask.</p>
-    <a href="{{url_for('about')}}">About us</a>
+    <a href="{{url_for('about',age=21)}}">About us</a>
+    <a href="{{url_for('contact',name='Arun', age=25)}}">Contact us</a>
 </body>
 </html>
