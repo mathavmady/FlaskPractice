@@ -1,7 +1,12 @@
 
+{% import 'macros.html' as ele %}
 {%extends 'base.html'%}
 
 {% include 'condition.html' %}
 {% block content %}
-<h1>About Page</h1>
+{{ele.card("Mady",21,"About")}}
+
+{%call ele.list("Mathavan",21)%}
+<P>Syllabex</P>
+{% endcall %}
 {%  endblock %}

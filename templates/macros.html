@@ -1,0 +1,15 @@
+{% macro card(name,age,page) %}
+<h3>Name: {{name}}</h3>
+<h3>Age: {{age}}</h3>
+<h3>{{page}} Page</h3>
+{% endmacro %}
+
+{% macro list(name,age)%}
+<ul>
+    <h3>Student Details</h3>
+    <li>Name: {{name}}</li>
+    <li>Age: {{age}}</li>
+    <h3>Project Details</h3>
+    {{caller()}}
+</ul>
+{% endmacro %}

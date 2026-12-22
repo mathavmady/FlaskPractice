@@ -15,7 +15,7 @@ def about(age):
 def contact():
     name=request.args.get("name")
     age=request.args.get("age")
-    return f"Contact Name: {name},Age: {age}"
+    return render_template("contact.html",name=name,age=age)
 
 if __name__=="__main__":
     app.run(debug=True)
