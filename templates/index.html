@@ -1,11 +1,12 @@
-{%extends 'base.html'%}
-
-{% block content %}
- <h1>Welcome to Flask</h1>
-   <h3>Frontend: {{language}}</h3> 
-   <h3>Backend: {{backend}}</h3>
-   <h3></h3>
-    <p>This is an HTML page rendered using Flask.</p>
-    <a href="{{url_for('about',age=21)}}">About us</a>
-    <a href="{{url_for('contact',name='Arun', age=25)}}">Contact us</a>
-{%  endblock %}
+{%extends 'base.html'%} {% block content %}
+<h1>Welcome to Flask</h1>
+<h3>Frontend: {{language}}</h3>
+<h3>Backend: {{backend}}</h3>
+<h3></h3>
+<p>This is an HTML page rendered using Flask.</p>
+<a href="{{url_for('about',age=21)}}">About us</a>
+<a href="{{url_for('contact',name='Arun', age=25)}}">Contact us</a>
+<button onclick="show_message()">Click Me</button>
+<img src="{{url_for('static',filename='image/img.jpeg')}}" alt="Image" />
+<script src="{{url_for('static',filename='js/script.js')}}"></script>
+{% endblock %}
