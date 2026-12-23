@@ -1,4 +1,4 @@
-from flask import Flask,render_template,url_for,request
+from flask import Flask,render_template,url_for,request,redirect
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 app=Flask(__name__)
@@ -35,7 +35,7 @@ def add():
         student=Student(name=name,age=int(age))
         db.session.add(student)
         db.session.commit()
-        return "Connected Successfully!"
+        return redirect(url_for('details'))
     return render_template('add.html')
 
 @app.route("/details")
@@ -53,14 +53,14 @@ def update(id):
         data.name=request.form['name']
         data.age=int(request.form['age'])
         db.session.commit()
-        return "Updated Successfully!"
+        return redirect(url_for('details'))
     return render_template("edit.html" ,detail=data)
 @app.route("/details/delete/<int:id>")
 def delete(id):
    data= db.session.get(Student,id)
    db.session.delete(data)
    db.session.commit()
-   return "Delete Successfully!"
+   return redirect(url_for('details'))
 
 if __name__=="__main__":
     app.run(debug=True)
